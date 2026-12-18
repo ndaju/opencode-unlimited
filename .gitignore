@@ -1,0 +1,8 @@
+node_modules/
+desktop/target/
+desktop/target-server/
+ui-dist/
+unlimited-ui.exe
+unlimited-ui.exe.WebView2/
+*.log
+probe-tmp.mjs

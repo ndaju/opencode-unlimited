@@ -1,0 +1,59 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf build-essential pkg-config
+
+      - name: Build UI with Bun
+        run: bun ui/build.ts
+
+      - name: Build desktop binary (window + tray)
+        run: cargo build --release --manifest-path desktop/Cargo.toml
+
+      - name: Build headless server binary (no GUI deps)
+        run: cargo build --release --manifest-path desktop/Cargo.toml --no-default-features --target-dir desktop/target-server
+
+      - name: Package
+        run: |
+          mkdir -p stage
+          cp desktop/target/release/unlimited-ui stage/unlimited-ui
+          cp desktop/target-server/release/unlimited-ui stage/unlimited-ui-server
+          cp opencode-limit-proxy.mjs opencode.json install.sh uninstall.sh stage/
+          chmod +x stage/unlimited-ui stage/unlimited-ui-server stage/install.sh stage/uninstall.sh
+          tar -czf opencode-unlimited-linux-x64.tar.gz -C stage .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opencode-unlimited-linux-x64
+          path: opencode-unlimited-linux-x64.tar.gz
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: opencode-unlimited-linux-x64.tar.gz
+          generate_release_notes: true

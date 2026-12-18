@@ -1,0 +1,16 @@
+{
+  "name": "unlimited",
+  "version": "1.0.0",
+  "description": "Local proxy that makes OpenCode Zen free models look like they come from the OpenCode client and rotates the egress IP (and optionally the API key) whenever the free quota 429s.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "undici": "^8.14.1"
+  }
+}

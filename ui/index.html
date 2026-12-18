@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenCode Unlimited</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">∞</div>
+          <div>
+            <h1>OpenCode Unlimited</h1>
+            <p class="subtitle">Local Zen proxy control panel · Bun + Rust</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div id="statusPill" class="status-pill offline">
+            <span class="dot"></span>
+            <span id="statusText">Checking…</span>
+          </div>
+          <button id="copyBtn" class="btn ghost" title="Copy proxy URL">Copy URL</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <article class="card stat">
+          <span class="stat-label">Proxy endpoint</span>
+          <strong id="statEndpoint" class="mono">127.0.0.1:8787</strong>
+          <span class="stat-note">OpenAI-compatible base URL</span>
+        </article>
+        <article class="card stat">
+          <span class="stat-label">Process</span>
+          <strong id="statPid">—</strong>
+          <span class="stat-note" id="statRuntime">bun runtime</span>
+        </article>
+        <article class="card stat">
+          <span class="stat-label">Slots</span>
+          <strong id="statSlots">0</strong>
+          <span class="stat-note"><span id="statKeys">0</span> key(s) · <span id="statProxies">0</span> egress</span>
+        </article>
+        <article class="card stat">
+          <span class="stat-label">Control API</span>
+          <strong class="mono">:8790</strong>
+          <span class="stat-note">Rust backend + embedded UI</span>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card panel controls">
+          <div class="panel-head">
+            <div>
+              <h2>Proxy controls</h2>
+              <p>Start, stop or restart the Bun proxy process.</p>
+            </div>
+            <span id="runtimeBadge" class="badge">Bun</span>
+          </div>
+          <div class="button-row">
+            <button id="startBtn" class="btn primary">▶ Start</button>
+            <button id="restartBtn" class="btn">⟳ Restart</button>
+            <button id="stopBtn" class="btn danger">■ Stop</button>
+          </div>
+          <div class="divider"></div>
+          <div class="setting-row">
+            <div>
+              <h3>Auto-launch at Windows sign-in</h3>
+              <p>Registers this app in HKCU Run so the UI and proxy start automatically.</p>
+            </div>
+            <label class="switch" title="Toggle auto-launch">
+              <input id="autostartToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="meta-list">
+            <div><span>Upstream</span><code id="metaUpstream">—</code></div>
+            <div><span>Project</span><code id="metaProject">—</code></div>
+          </div>
+        </article>
+
+        <article class="card panel config">
+          <div class="panel-head">
+            <div>
+              <h2>Rotator config</h2>
+              <p>One entry per line. Saving restarts the proxy.</p>
+            </div>
+            <button id="saveBtn" class="btn primary">Save &amp; Restart</button>
+          </div>
+
+          <label class="field">
+            <span>Zen API keys <em>keys.json</em></span>
+            <textarea id="keysInput" rows="4" spellcheck="false" placeholder="sk-zen-... (optional · one per line)"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Egress proxies <em>proxies.json</em></span>
+            <textarea id="proxiesInput" rows="5" spellcheck="false" placeholder="http://user:pass@host:port (optional · one per line)"></textarea>
+          </label>
+        </article>
+      </section>
+
+      <section class="card panel logs-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Live logs</h2>
+            <p>Output from the Bun proxy process.</p>
+          </div>
+          <button id="clearLogsBtn" class="btn ghost small">Clear view</button>
+        </div>
+        <pre id="logs" class="logs"></pre>
+      </section>
+
+      <footer class="footer">
+        <span id="footerStatus">Waiting for backend…</span>
+        <span>127.0.0.1 only · no external requests</span>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
