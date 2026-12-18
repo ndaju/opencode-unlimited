@@ -71,6 +71,13 @@ ssh -L 8790:127.0.0.1:8790 user@your-server
 
 Uninstall: `curl -fsSL https://raw.githubusercontent.com/ndaju/opencode-unlimited/main/uninstall.sh | bash`
 
+## Global OpenCode install (Windows)
+
+The provider and slash command can be installed into `%USERPROFILE%\.config\opencode\opencode.json`:
+
+- Provider `zen-rotated` with the free models, base URL `http://127.0.0.1:8787`
+- Command `/unlimited-ui` running `bin\open-ui.ps1` (starts the app if needed, prints proxy status and panel URL)
+
 ## Tuning
 
 - `PORT` (default 8787), `UPSTREAM` (default `https://opencode.ai/zen/v1`), `COOLDOWN_MS` (fallback when no `retry-after`), `OPENCODE_KEYS`, `EGRESS_PROXIES` via env override the JSON files.
